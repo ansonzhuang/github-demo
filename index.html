@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>灣仔選琴手札 · 香港 C 調口琴實物對比與購買清單</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <title>湾仔选琴手札 · 香港 C 调口琴实物对比与购买清单</title>
   <style>
     :root {
       --desk: #e3dbcd;
@@ -560,160 +557,813 @@
       .card-price-hero { text-align: left; }
       .spec-row { grid-template-columns: 74px minmax(0, 1fr); }
     }
+  
+    html[lang="zh-CN"] {
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "PingFang SC", Georgia, serif;
+    }
+    html[lang="zh-HK"] {
+      --serif: "Songti TC", "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "PingFang TC", Georgia, serif;
+    }
+
+    body { padding-top: 0; }
+    body.gate-open { overflow: hidden; }
+
+    /* Sticky top language switcher bar */
+    .top-lang-bar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      margin: 0 -18px 24px;
+      padding: 9px 20px;
+      background: rgba(251, 247, 238, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule-strong);
+      box-shadow: 0 2px 10px rgba(56, 42, 24, 0.08);
+    }
+
+    .top-lang-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-lang-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-mini-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid var(--seal);
+      border-radius: 2px;
+      color: var(--seal);
+      font-size: 12px;
+      line-height: 1;
+      flex: 0 0 auto;
+      background: rgba(161, 47, 37, 0.05);
+    }
+
+    .lang-switch-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      background: var(--desk);
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      flex: 0 0 auto;
+    }
+
+    .lang-pill {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 5px 14px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-sub);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lang-pill:hover { color: var(--ink); }
+    .lang-pill.active {
+      background: var(--seal);
+      color: #fffdf9;
+      box-shadow: 0 1px 4px rgba(161, 47, 37, 0.28);
+    }
+
+    .clerk-hint {
+      margin: -4px 0 10px;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Entry language chooser modal */
+    .lang-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(32, 26, 20, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .lang-gate.dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lang-gate-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 32px 26px 26px;
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 29px,
+        rgba(162, 138, 104, 0.11) 29px,
+        rgba(162, 138, 104, 0.11) 30px
+      );
+      border: 1px solid rgba(140, 116, 84, 0.45);
+      border-radius: 4px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.85) inset,
+        0 20px 56px rgba(24, 18, 12, 0.34);
+      text-align: center;
+    }
+
+    .lang-gate-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(140, 116, 84, 0.22);
+      pointer-events: none;
+    }
+
+    .gate-seal {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 12px;
+      border: 2px solid var(--seal);
+      border-radius: 3px;
+      color: var(--seal);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      justify-items: center;
+      padding: 3px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1;
+      transform: rotate(-3deg);
+      background: rgba(161, 47, 37, 0.04);
+      font-family: "Noto Serif SC", "Noto Serif TC", serif;
+    }
+
+    .lang-gate-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Noto Serif TC", serif;
+    }
+
+    .lang-gate-sub {
+      margin: 8px 0 20px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .lang-gate-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gate-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 15px 10px;
+      border-radius: 3px;
+      border: 1.5px solid var(--rule-strong);
+      background: #fffdf8;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .gate-choice:hover {
+      border-color: var(--seal);
+      background: var(--seal-soft);
+      transform: translateY(-2px);
+    }
+
+    .gate-choice.is-sc {
+      border-color: var(--seal);
+      background: var(--seal);
+      color: #fffdf9;
+    }
+
+    .gate-choice.is-sc:hover { background: #87241c; border-color: #87241c; }
+
+    .gate-choice-main {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-family: "Noto Serif SC", "Noto Serif TC", serif;
+    }
+
+    .gate-choice-desc {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      opacity: 0.88;
+    }
+
+    .lang-gate-foot {
+      margin: 14px 0 0;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* High-density mobile adaptation: dramatically more content per line, zero horizontal scroll */
+    @media (max-width: 780px) {
+      body {
+        padding: 0 4px 32px;
+        line-height: 1.55;
+      }
+
+      .top-lang-bar {
+        margin: 0 -4px 10px;
+        padding: 7px 10px;
+      }
+
+      .top-lang-brand {
+        font-size: 13.5px;
+        gap: 6px;
+      }
+
+      .top-mini-seal {
+        width: 20px;
+        height: 20px;
+        font-size: 11px;
+      }
+
+      .lang-pill {
+        padding: 4px 11px;
+        font-size: 12px;
+      }
+
+      .letter-sheet {
+        padding: 16px 10px 22px;
+        border-radius: 2px;
+        background-image:
+          repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 27px,
+            rgba(162, 138, 104, 0.11) 27px,
+            rgba(162, 138, 104, 0.11) 28px
+          );
+      }
+
+      .letter-sheet::before { inset: 3px; }
+
+      .letterhead {
+        gap: 10px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        align-items: center;
+      }
+
+      .meta-kicker {
+        font-size: 10.5px;
+        letter-spacing: 0.04em;
+        margin-bottom: 4px;
+      }
+
+      h1 {
+        font-size: 20px;
+        letter-spacing: 0.03em;
+        line-height: 1.25;
+      }
+
+      .subtitle {
+        margin-top: 6px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .seal-stamp {
+        width: 44px;
+        height: 44px;
+        font-size: 12.5px;
+        padding: 2px;
+        border-width: 2px;
+      }
+
+      .verdict-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .verdict-slip {
+        padding: 10px 11px;
+        border-left-width: 3px;
+      }
+
+      .verdict-label {
+        font-size: 11.5px;
+        margin-bottom: 3px;
+        letter-spacing: 0.02em;
+      }
+
+      .verdict-slip p {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .store-ledger {
+        padding: 11px 10px;
+        margin-bottom: 16px;
+      }
+
+      .store-header {
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+        gap: 6px;
+      }
+
+      .store-header h3 { font-size: 14.5px; line-height: 1.35; }
+      .stock-pill { font-size: 11px; padding: 2px 8px; }
+
+      .kv-grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+
+      .kv-row {
+        display: block;
+      }
+
+      .kv-key {
+        display: inline;
+        font-size: 11.5px;
+        margin-right: 6px;
+      }
+
+      .kv-key::after { content: "："; }
+
+      .store-links {
+        margin-top: 9px;
+        padding-top: 8px;
+        gap: 6px;
+      }
+
+      .store-links .btn {
+        font-size: 12px;
+        padding: 5px 9px;
+      }
+
+      .section-title {
+        margin: 20px 0 10px;
+        padding-bottom: 5px;
+        gap: 4px;
+      }
+
+      .section-title h2 { font-size: 16.5px; line-height: 1.3; }
+      .section-title .section-note { font-size: 11.5px; line-height: 1.4; }
+
+      .filter-bar {
+        gap: 5px;
+        margin: 10px 0;
+      }
+
+      .filter-btn {
+        font-size: 11.5px;
+        padding: 4px 10px;
+      }
+
+      /* Mobile ledger table: zero horizontal scroll, compact 2-line grid per harmonica */
+      .table-wrap {
+        overflow-x: visible;
+        margin-bottom: 18px;
+        border: 1px solid var(--rule-strong);
+      }
+
+      table.ledger {
+        min-width: 0;
+        width: 100%;
+        display: block;
+      }
+
+      table.ledger thead { display: none; }
+      table.ledger tbody { display: block; }
+
+      table.ledger tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 6px;
+        padding: 8px 9px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      table.ledger tbody tr:last-child { border-bottom: none; }
+
+      table.ledger td {
+        display: inline-flex;
+        align-items: center;
+        padding: 0;
+        border: none;
+        min-width: 0;
+      }
+
+      table.ledger td:nth-child(1) {
+        order: 1;
+        flex: 1 1 calc(100% - 110px);
+        font-size: 13.5px;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      table.ledger td:nth-child(1) a { white-space: normal; }
+
+      table.ledger td:nth-child(3) {
+        order: 2;
+        flex: 0 0 96px;
+        justify-content: flex-end;
+        text-align: right;
+        font-size: 13.5px;
+      }
+
+      table.ledger td:nth-child(2) {
+        order: 3;
+        font-size: 11.5px;
+        color: var(--ink-muted);
+      }
+
+      table.ledger td:nth-child(4) {
+        order: 4;
+      }
+      table.ledger td:nth-child(4) .sku-code {
+        font-size: 10.5px;
+        padding: 1px 5px;
+      }
+
+      table.ledger td:nth-child(5) {
+        order: 5;
+      }
+      table.ledger td:nth-child(5) .badge {
+        font-size: 10.5px;
+        padding: 1px 6px;
+      }
+
+      table.ledger td:nth-child(6) {
+        order: 6;
+        margin-left: auto;
+        font-size: 11.5px;
+      }
+
+      /* Cards: full-width high-density layout */
+      .cards-stack { gap: 14px; }
+
+      .item-card {
+        padding: 12px 10px;
+      }
+
+      .card-head {
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+        align-items: flex-start;
+      }
+
+      .card-title-group { min-width: 0; flex: 1; }
+      .card-title-group .badge { font-size: 10.5px; padding: 1px 6px; }
+      .card-title-group h3 { font-size: 16px; margin: 4px 0 2px; line-height: 1.25; }
+      .card-sub { font-size: 11.5px; line-height: 1.4; }
+
+      .card-price-hero {
+        flex: 0 0 auto;
+        text-align: right;
+      }
+      .card-price-hero .now { font-size: 18px; }
+      .card-price-hero .orig { font-size: 10.5px; }
+
+      .card-body {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .photo-mount {
+        padding: 6px;
+      }
+
+      .photo-frame {
+        aspect-ratio: 16 / 9;
+        max-height: 180px;
+      }
+
+      .photo-caption {
+        margin-top: 5px;
+        padding-top: 4px;
+        font-size: 11px;
+      }
+
+      /* Inline spec label so value gets ~96% of card width! */
+      .spec-sheet {
+        margin-bottom: 9px;
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+
+      .spec-row {
+        display: block;
+        padding: 6px 8px;
+      }
+
+      .spec-label {
+        display: inline;
+        font-size: 11.5px;
+        margin-right: 5px;
+        letter-spacing: 0.01em;
+      }
+
+      .spec-label::after { content: "："; }
+
+      .spec-value {
+        display: inline;
+      }
+
+      .spec-value.inline-actions {
+        display: inline-flex;
+        gap: 6px;
+        margin-top: 2px;
+        vertical-align: middle;
+      }
+
+      .spec-value .btn {
+        padding: 4px 9px;
+        font-size: 12px;
+      }
+
+      .spec-value .btn-ghost {
+        padding: 2px 7px;
+        font-size: 11px;
+        margin-left: 4px;
+      }
+
+      .notes-list {
+        padding-left: 15px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .notes-list li { margin-bottom: 4px; }
+
+      .tip-strip, .alert-strip {
+        margin-top: 7px;
+        padding: 7px 9px;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .clerk-box {
+        margin-top: 20px;
+        padding: 12px 10px;
+      }
+
+      .clerk-box-head { margin-bottom: 6px; gap: 6px; }
+      .clerk-box-head h3 { font-size: 14.5px; line-height: 1.35; }
+      .clerk-box-head .btn { font-size: 12px; padding: 5px 10px; }
+      .clerk-hint { font-size: 11.5px; margin: 0 0 8px; }
+
+      .script-pre {
+        padding: 9px 10px;
+        font-size: 13px;
+        line-height: 1.58;
+      }
+
+      .colophon {
+        margin-top: 20px;
+        padding-top: 12px;
+        font-size: 11px;
+        gap: 4px;
+      }
+
+      .lang-gate-card { padding: 26px 16px 22px; }
+      .gate-choice { padding: 13px 8px; }
+      .gate-choice-main { font-size: 17px; }
+    }
+
   </style>
 </head>
-<body>
+<body class="gate-open">
+  <div class="lang-gate" id="lang-gate" role="dialog" aria-modal="true" aria-label="选择语言 / 選擇語言" data-no-i18n="1">
+    <div class="lang-gate-card">
+      <div class="gate-seal" aria-hidden="true">
+        <span>简</span><span>繁</span>
+        <span>手</span><span>札</span>
+      </div>
+      <h2 class="lang-gate-title">请选择阅读字体</h2>
+      <p class="lang-gate-sub">請選擇閱讀字體 · 选定后仍可随时在顶端一键切换整体简繁</p>
+      <div class="lang-gate-actions">
+        <button class="gate-choice is-sc" type="button" data-pick-lang="sc">
+          <span class="gate-choice-main">简体中文</span>
+          <span class="gate-choice-desc">默认 · 轻松阅读</span>
+        </button>
+        <button class="gate-choice" type="button" data-pick-lang="tc">
+          <span class="gate-choice-main">繁體中文</span>
+          <span class="gate-choice-desc">香港習慣 · 方便給店員看</span>
+        </button>
+      </div>
+      <p class="lang-gate-foot">湾仔选琴手札 · 8 款 C 调实查</p>
+    </div>
+  </div>
+
+  <nav class="top-lang-bar" aria-label="简繁切换">
+    <div class="top-lang-inner">
+      <div class="top-lang-brand">
+        <span class="top-mini-seal" data-no-i18n="1">琴</span>
+        <span>湾仔选琴手札</span>
+      </div>
+      <div class="lang-switch-group" role="group" aria-label="简繁切换" data-no-i18n="1">
+        <button class="lang-pill active" type="button" data-set-lang="sc">简体</button>
+        <button class="lang-pill" type="button" data-set-lang="tc">繁體</button>
+      </div>
+    </div>
+  </nav>
   <main class="letter-sheet">
     <div class="paper-grain" aria-hidden="true"></div>
     <div class="sheet-inner">
 
       <header class="letterhead">
         <div>
-          <div class="meta-kicker">No. 2026-12-22 · 香港灣仔實地選琴手札 · 預算 HK$270–500</div>
-          <h1>口琴選購手札 · C 調實物對比</h1>
+          <div class="meta-kicker">No. 2026-12-22 · 香港湾仔实地选琴手札 · 预算 HK$270–500</div>
+          <h1>口琴选购手札 · C 调实物对比</h1>
           <p class="subtitle">
-            實查通利琴行 127 款口琴與灣仔旗艦店 C 調庫存，將 21／24 孔複音與 10 孔單音並排拆解——價格、地點、貨號、官網直達連結一次標清。
+            实查通利琴行 127 款口琴与湾仔旗舰店 C 调库存，将 21／24 孔复音与 10 孔单音并排拆解——价格、地点、货号、官网直达链接一次标清。
           </p>
         </div>
-        <div class="seal-stamp" aria-label="灣仔選琴實錄印章">
-          <span>選</span><span>實</span>
-          <span>琴</span><span>錄</span>
+        <div class="seal-stamp" aria-label="湾仔选琴实录印章">
+          <span>选</span><span>实</span>
+          <span>琴</span><span>录</span>
         </div>
       </header>
 
-      <section class="verdict-grid" aria-label="一句話拍板結論">
+      <section class="verdict-grid" aria-label="一句话拍板结论">
         <div class="verdict-slip">
-          <div class="verdict-label">★ 最推 · 想一拿到就能吹出粵語／中文老歌</div>
+          <div class="verdict-label">★ 最推 · 想一拿到就能吹出粤语／中文老歌</div>
           <p>
-            選 <strong>21／24 孔複音 C 調</strong>：首推 <strong>Suzuki Humming 21（HK$320）</strong>、喜慶紅金款 <strong>Humming 24（HK$416）</strong> 或黑金復古盒 <strong>Tombo Band 21（HK$279）</strong>。10 孔天生缺低音 Fa／La，香港 60+ 歲入門 90% 用複音口琴。
+            选 <strong>21／24 孔复音 C 调</strong>：首推 <strong>Suzuki Humming 21（HK$320）</strong>、喜庆红金款 <strong>Humming 24（HK$416）</strong> 或黑金复古盒 <strong>Tombo Band 21（HK$279）</strong>。10 孔天生缺低音 Fa／La，香港 60+ 岁入门 90% 用复音口琴。
           </p>
         </div>
         <div class="verdict-slip is-red">
-          <div class="verdict-label">◆ 10 孔單音 · 想小巧揣兜＋純紅硬禮盒</div>
+          <div class="verdict-label">◆ 10 孔单音 · 想小巧揣兜＋纯红硬礼盒</div>
           <p>
-            原三選一中只推薦 <strong>Hohner Golden Melody Progressive（HK$360）</strong>（記得抽掉外層英文掛卡）；同級可順眼看古董橄欖綠 <strong>Suzuki Olive C-20（HK$288）</strong>。<strong>SHINOBIX（HK$477）無普通金屬蓋板，堅決淘汰。</strong>
+            原三选一中只推荐 <strong>Hohner Golden Melody Progressive（HK$360）</strong>（记得抽掉外层英文挂卡）；同级可顺眼看古董橄榄绿 <strong>Suzuki Olive C-20（HK$288）</strong>。<strong>SHINOBIX（HK$477）无普通金属盖板，坚决淘汰。</strong>
           </p>
         </div>
       </section>
 
-      <section class="store-ledger" aria-label="購買地點與門店資訊">
+      <section class="store-ledger" aria-label="购买地点与门店资讯">
         <div class="store-header">
-          <h3>📍 統一購買地點：通利琴行 · 灣仔港島區旗艦店</h3>
-          <span class="stock-pill">下列 8 款 C 調 12/21 晚官網均顯示「可提供」</span>
+          <h3>📍 统一购买地点：通利琴行 · 湾仔港岛区旗舰店</h3>
+          <span class="stock-pill">下列 8 款 C 调 12/21 晚官网均显示「可提供」</span>
         </div>
         <div class="kv-grid">
           <div class="kv-row">
-            <span class="kv-key">門店地址</span>
-            <span class="kv-val">香港灣仔告士打道 144–149 號城市大廈地下</span>
+            <span class="kv-key">门店地址</span>
+            <span class="kv-val">香港湾仔告士打道 144–149 号城市大厦地下</span>
           </div>
           <div class="kv-row">
-            <span class="kv-key">港鐵交通</span>
-            <span class="kv-val">金鐘搭港鐵 1 站至灣仔站，<strong>A1 出口步行約 5 分鐘</strong></span>
+            <span class="kv-key">港铁交通</span>
+            <span class="kv-val">金钟搭港铁 1 站至湾仔站，<strong>A1 出口步行约 5 分钟</strong></span>
           </div>
           <div class="kv-row">
-            <span class="kv-key">營業時間</span>
-            <span class="kv-val">星期二（12/22 冬至）照常 <strong>11:00 – 20:00</strong>（建議 10:50 到）</span>
+            <span class="kv-key">营业时间</span>
+            <span class="kv-val">星期二（12/22 冬至）照常 <strong>11:00 – 20:00</strong>（建议 10:50 到）</span>
           </div>
           <div class="kv-row">
-            <span class="kv-key">門店電話</span>
-            <span class="kv-val"><a class="table-link" href="tel:+85225190238">+852 2519 0238</a>（僅供查詢現貨，勿下網單）</span>
+            <span class="kv-key">门店电话</span>
+            <span class="kv-val"><a class="table-link" href="tel:+85225190238">+852 2519 0238</a>（仅供查询现货，勿下网单）</span>
           </div>
         </div>
         <div class="store-links">
-          <a class="btn btn-pine" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">通利灣仔旗艦店官網 ↗</a>
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E9%80%9A%E5%88%A9%E7%90%B4%E8%A1%8C+%E7%81%A3%E4%BB%94%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93144%E8%99%9F" target="_blank" rel="noopener">Google Maps 導航 ↗</a>
-          <a class="btn" href="https://www.tomleemusic.com.hk/collections/harmonica" target="_blank" rel="noopener">通利口琴全部型號 ↗</a>
+          <a class="btn btn-pine" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">通利湾仔旗舰店官网 ↗</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E9%80%9A%E5%88%A9%E7%90%B4%E8%A1%8C+%E7%81%A3%E4%BB%94%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93144%E8%99%9F" target="_blank" rel="noopener">Google Maps 导航 ↗</a>
+          <a class="btn" href="https://www.tomleemusic.com.hk/collections/harmonica" target="_blank" rel="noopener">通利口琴全部型号 ↗</a>
         </div>
       </section>
 
       <div class="section-title">
-        <h2>全覽速查對比表</h2>
-        <span class="section-note">網店優惠價供參考；門店若回原價超 HK$500 則直接放棄換次選</span>
+        <h2>全览速查对比表</h2>
+        <span class="section-note">网店优惠价供参考；门店若回原价超 HK$500 则直接放弃换次选</span>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="篩選口琴分類">
+      <div class="filter-bar" role="tablist" aria-label="筛选口琴分类">
         <button class="filter-btn active" data-filter="all" type="button">全部 8 款</button>
-        <button class="filter-btn" data-filter="tremolo" type="button">★ 複音首選 (4)</button>
-        <button class="filter-btn" data-filter="diatonic" type="button">◆ 十孔精選 (2)</button>
-        <button class="filter-btn" data-filter="avoid" type="button">✕ 避坑對照 (2)</button>
+        <button class="filter-btn" data-filter="tremolo" type="button">★ 复音首选 (4)</button>
+        <button class="filter-btn" data-filter="diatonic" type="button">◆ 十孔精选 (2)</button>
+        <button class="filter-btn" data-filter="avoid" type="button">✕ 避坑对照 (2)</button>
       </div>
 
       <div class="table-wrap">
         <table class="ledger">
           <thead>
             <tr>
-              <th>型號（點擊跳實物卡）</th>
-              <th>類型</th>
-              <th>參考價 / 原價</th>
-              <th>貨號</th>
-              <th>推薦等級</th>
-              <th>官網詳情 Link</th>
+              <th>型号（点击跳实物卡）</th>
+              <th>类型</th>
+              <th>参考价 / 原价</th>
+              <th>货号</th>
+              <th>推荐等级</th>
+              <th>官网详情 Link</th>
             </tr>
           </thead>
           <tbody>
             <tr data-cat="tremolo">
               <td><a class="table-link" href="#card-humming21" style="color:var(--ink);">Suzuki Humming 21</a></td>
-              <td>21孔複音 C</td>
+              <td>21孔复音 C</td>
               <td class="price-cell">HK$320 <span class="price-orig">400</span></td>
               <td><span class="sku-code">S26-SU21/HM/C</span></td>
-              <td><span class="badge badge-top">複音最穩首選</span></td>
-              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-humming-21-tremolo-harmonica?variant=33433983123515" target="_blank" rel="noopener">官網詳情 ↗</a></td>
+              <td><span class="badge badge-top">复音最稳首选</span></td>
+              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-humming-21-tremolo-harmonica?variant=33433983123515" target="_blank" rel="noopener">官网详情 ↗</a></td>
             </tr>
             <tr data-cat="tremolo">
               <td><a class="table-link" href="#card-humming24" style="color:var(--ink);">Suzuki Humming 24</a></td>
-              <td>24孔複音 C</td>
+              <td>24孔复音 C</td>
               <td class="price-cell">HK$416 <span class="price-orig">520</span></td>
               <td><span class="sku-code">S26-SU24/HM/C</span></td>
-              <td><span class="badge badge-red">紅金壽禮顏值</span></td>
-              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-tremolo-humming-harmonica?variant=34673779081371" target="_blank" rel="noopener">官網詳情 ↗</a></td>
+              <td><span class="badge badge-red">红金寿礼颜值</span></td>
+              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-tremolo-humming-harmonica?variant=34673779081371" target="_blank" rel="noopener">官网详情 ↗</a></td>
             </tr>
             <tr data-cat="tremolo">
               <td><a class="table-link" href="#card-band21" style="color:var(--ink);">Tombo Band 21 (3121)</a></td>
-              <td>21孔複音 C</td>
+              <td>21孔复音 C</td>
               <td class="price-cell">HK$279 <span class="price-orig">310</span></td>
               <td><span class="sku-code">T02-3121</span></td>
-              <td><span class="badge badge-gold">古典輕預算</span></td>
-              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/tombo-3121-tremolo-harmonica?variant=33433984860219" target="_blank" rel="noopener">官網詳情 ↗</a></td>
+              <td><span class="badge badge-gold">古典轻预算</span></td>
+              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/tombo-3121-tremolo-harmonica?variant=33433984860219" target="_blank" rel="noopener">官网详情 ↗</a></td>
             </tr>
             <tr data-cat="tremolo">
               <td><a class="table-link" href="#card-premium21" style="color:var(--ink);">Tombo Premium 21 (3521)</a></td>
-              <td>21孔複音 C</td>
+              <td>21孔复音 C</td>
               <td class="price-cell">HK$486 <span class="price-orig">540</span></td>
               <td><span class="sku-code">T02-3521/C</span></td>
-              <td><span class="badge badge-gold">仿木溫潤進階</span></td>
-              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/tombo-tremolo-diatonic-harmonica-3521?variant=34673790812315" target="_blank" rel="noopener">官網詳情 ↗</a></td>
+              <td><span class="badge badge-gold">仿木温润进阶</span></td>
+              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/tombo-tremolo-diatonic-harmonica-3521?variant=34673790812315" target="_blank" rel="noopener">官网详情 ↗</a></td>
             </tr>
             <tr data-cat="diatonic">
               <td><a class="table-link" href="#card-golden" style="color:var(--ink);">Hohner Golden Melody Prog.</a></td>
-              <td>10孔單音 C</td>
+              <td>10孔单音 C</td>
               <td class="price-cell">HK$360 <span class="price-orig">400</span></td>
               <td><span class="sku-code">H06-M54401X/C</span></td>
-              <td><span class="badge badge-red">10孔唯一首選</span></td>
-              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/hohner-golden-melody-progressive-diatonic-harmonica?variant=43785507045597" target="_blank" rel="noopener">官網詳情 ↗</a></td>
+              <td><span class="badge badge-red">10孔唯一首选</span></td>
+              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/hohner-golden-melody-progressive-diatonic-harmonica?variant=43785507045597" target="_blank" rel="noopener">官网详情 ↗</a></td>
             </tr>
             <tr data-cat="diatonic">
               <td><a class="table-link" href="#card-olive" style="color:var(--ink);">Suzuki Olive C-20</a></td>
-              <td>10孔單音 C</td>
+              <td>10孔单音 C</td>
               <td class="price-cell">HK$288 <span class="price-orig">320</span></td>
               <td><span class="sku-code">S26-C20/C</span></td>
-              <td><span class="badge badge-gold">古董橄欖綠</span></td>
-              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-olive-harmonica?variant=34673775280283" target="_blank" rel="noopener">官網詳情 ↗</a></td>
+              <td><span class="badge badge-gold">古董橄榄绿</span></td>
+              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-olive-harmonica?variant=34673775280283" target="_blank" rel="noopener">官网详情 ↗</a></td>
             </tr>
             <tr data-cat="avoid">
               <td><a class="table-link" href="#card-beatles" style="color:var(--ink-sub);">Hohner The Beatles</a></td>
-              <td>10孔單音 C</td>
+              <td>10孔单音 C</td>
               <td class="price-cell" style="color:var(--slate);">HK$312 <span class="price-orig">390</span></td>
               <td><span class="sku-code">H06-M196001X</span></td>
-              <td><span class="badge badge-warn">僅作缺貨備胎</span></td>
-              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/hohner-the-beatles-diatonic-harmonica?variant=43318531784925" target="_blank" rel="noopener">官網詳情 ↗</a></td>
+              <td><span class="badge badge-warn">仅作缺货备胎</span></td>
+              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/hohner-the-beatles-diatonic-harmonica?variant=43318531784925" target="_blank" rel="noopener">官网详情 ↗</a></td>
             </tr>
             <tr data-cat="avoid">
-              <td><a class="table-link" href="#card-shinobix" style="color:var(--ink-sub);">Suzuki SHINOBIX 靜音款</a></td>
+              <td><a class="table-link" href="#card-shinobix" style="color:var(--ink-sub);">Suzuki SHINOBIX 静音款</a></td>
               <td>10孔消音 C</td>
               <td class="price-cell" style="color:var(--slate);">HK$477 <span class="price-orig">530</span></td>
               <td><span class="sku-code">S26-SNB/20</span></td>
-              <td><span class="badge badge-no">堅決淘汰</span></td>
-              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-shinobix-silent-harmonica?variant=33343859818555" target="_blank" rel="noopener">官網詳情 ↗</a></td>
+              <td><span class="badge badge-no">坚决淘汰</span></td>
+              <td><a class="table-link" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-shinobix-silent-harmonica?variant=33343859818555" target="_blank" rel="noopener">官网详情 ↗</a></td>
             </tr>
           </tbody>
         </table>
@@ -721,65 +1371,65 @@
 
       <div class="section-group" data-group="tremolo">
         <div class="section-title">
-          <h2>壹 · 香港長輩入門最推：21／24 孔複音 C 調（4 款）</h2>
-          <span class="section-note">音階齊全免學壓音 · 氣息輕 · 自帶懷舊顫音</span>
+          <h2>壹 · 香港长辈入门最推：21／24 孔复音 C 调（4 款）</h2>
+          <span class="section-note">音阶齐全免学压音 · 气息轻 · 自带怀旧颤音</span>
         </div>
 
         <div class="cards-stack">
           <article class="item-card tier-top" id="card-humming21" data-cat="tremolo">
             <div class="card-head">
               <div class="card-title-group">
-                <span class="badge badge-top">★ 香港複音最穩首選</span>
+                <span class="badge badge-top">★ 香港复音最稳首选</span>
                 <h3>Suzuki Humming 21（SU-21 Humming）</h3>
-                <p class="card-sub">日本製 21 孔複音口琴 · C 調 · 內建 Do (C) 音視覺定位標記</p>
+                <p class="card-sub">日本制 21 孔复音口琴 · C 调 · 内建 Do (C) 音视觉定位标记</p>
               </div>
               <div class="card-price-hero">
                 <div class="now">HK$320</div>
-                <div class="orig">原價 HK$400</div>
+                <div class="orig">原价 HK$400</div>
               </div>
             </div>
             <div class="card-body">
-              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/suzuki-humming-su-21-hm-suzuki-tremelo-humming-su.jpg?v=1587461391" data-title="Suzuki Humming 21（HK$320｜貨號 S26-SU21/HM/C）">
+              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/suzuki-humming-su-21-hm-suzuki-tremelo-humming-su.jpg?v=1587461391" data-title="Suzuki Humming 21（HK$320｜货号 S26-SU21/HM/C）">
                 <div class="photo-frame">
-                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/suzuki-humming-su-21-hm-suzuki-tremelo-humming-su.jpg?v=1587461391" alt="Suzuki Humming 21 實物圖" loading="lazy" />
+                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/suzuki-humming-su-21-hm-suzuki-tremelo-humming-su.jpg?v=1587461391" alt="Suzuki Humming 21 实物图" loading="lazy" />
                 </div>
                 <div class="photo-caption">
-                  <span>通利官網實物圖</span>
-                  <span>點擊放大 ⊕</span>
+                  <span>通利官网实物图</span>
+                  <span>点击放大 ⊕</span>
                 </div>
               </div>
               <div>
                 <div class="spec-sheet">
                   <div class="spec-row">
-                    <span class="spec-label">💰 價格</span>
-                    <span class="spec-value"><strong>HK$320</strong>（原價 HK$400，網店優惠價，門市以現場實價為準）</span>
+                    <span class="spec-label">💰 价格</span>
+                    <span class="spec-value"><strong>HK$320</strong>（原价 HK$400，网店优惠价，门市以现场实价为准）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🏷️ 規格／貨號</span>
+                    <span class="spec-label">🏷️ 规格／货号</span>
                     <span class="spec-value">
-                      21 孔複音 · C 調 ｜ <span class="sku-code">S26-SU21/HM/C</span>
-                      <button class="btn btn-ghost copy-btn" data-copy="S26-SU21/HM/C" type="button">複製貨號</button>
+                      21 孔复音 · C 调 ｜ <span class="sku-code">S26-SU21/HM/C</span>
+                      <button class="btn btn-ghost copy-btn" data-copy="S26-SU21/HM/C" type="button">复制货号</button>
                     </span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📍 購買地點</span>
-                    <span class="spec-value"><strong>通利琴行 灣仔旗艦店</strong>（告士打道 144–149 號 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
+                    <span class="spec-label">📍 购买地点</span>
+                    <span class="spec-value"><strong>通利琴行 湾仔旗舰店</strong>（告士打道 144–149 号 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📦 實查庫存</span>
-                    <span class="spec-value"><strong style="color:var(--pine);">灣仔店 C 調可提供</strong>（12/21 晚官網實核）</span>
+                    <span class="spec-label">📦 实查库存</span>
+                    <span class="spec-value"><strong style="color:var(--pine);">湾仔店 C 调可提供</strong>（12/21 晚官网实核）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🔗 相關 Link</span>
+                    <span class="spec-label">🔗 相关 Link</span>
                     <span class="spec-value inline-actions">
-                      <a class="btn btn-pine" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-humming-21-tremolo-harmonica?variant=33433983123515" target="_blank" rel="noopener">查看商品詳情 ↗</a>
-                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">門店資訊 ↗</a>
+                      <a class="btn btn-pine" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-humming-21-tremolo-harmonica?variant=33433983123515" target="_blank" rel="noopener">查看商品详情 ↗</a>
+                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">门店资讯 ↗</a>
                     </span>
                   </div>
                 </div>
                 <ul class="notes-list">
-                  <li><strong>香港本地標準首選</strong>：香港長輩與口琴班 90% 用 21 孔複音起步，這支輕輕吹就響，音階完整，拿到手就能吹出老歌。</li>
-                  <li><strong>極貼心初學設計</strong>：琴格自帶 <strong>Do (C) 音標記</strong>，長輩一眼找準基準音不迷路；銀色蓋板配素雅硬盒，低調大方。</li>
+                  <li><strong>香港本地标准首选</strong>：香港长辈与口琴班 90% 用 21 孔复音起步，这支轻轻吹就响，音阶完整，拿到手就能吹出老歌。</li>
+                  <li><strong>极贴心初学设计</strong>：琴格自带 <strong>Do (C) 音标记</strong>，长辈一眼找准基准音不迷路；银色盖板配素雅硬盒，低调大方。</li>
                 </ul>
               </div>
             </div>
@@ -788,57 +1438,57 @@
           <article class="item-card tier-red" id="card-humming24" data-cat="tremolo">
             <div class="card-head">
               <div class="card-title-group">
-                <span class="badge badge-red">★ 壽禮顏值之最 · 紅金配色</span>
+                <span class="badge badge-red">★ 寿礼颜值之最 · 红金配色</span>
                 <h3>Suzuki Humming 24（SU-24 Humming）</h3>
-                <p class="card-sub">日本製 24 孔複音口琴 · C 調 · 朱紅琴格＋金黃銅簧板＋象牙白 Do 標</p>
+                <p class="card-sub">日本制 24 孔复音口琴 · C 调 · 朱红琴格＋金黄铜簧板＋象牙白 Do 标</p>
               </div>
               <div class="card-price-hero">
                 <div class="now">HK$416</div>
-                <div class="orig">原價 HK$520</div>
+                <div class="orig">原价 HK$520</div>
               </div>
             </div>
             <div class="card-body">
-              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/TB2qUfrlVXXXXXdXpXXXXXXXXXX__53161374_83257f37-c785-4302-bdc4-0b1276633029.jpg?v=1592537477" data-title="Suzuki Humming 24（HK$416｜貨號 S26-SU24/HM/C）">
+              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/TB2qUfrlVXXXXXdXpXXXXXXXXXX__53161374_83257f37-c785-4302-bdc4-0b1276633029.jpg?v=1592537477" data-title="Suzuki Humming 24（HK$416｜货号 S26-SU24/HM/C）">
                 <div class="photo-frame">
-                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/TB2qUfrlVXXXXXdXpXXXXXXXXXX__53161374_83257f37-c785-4302-bdc4-0b1276633029.jpg?v=1592537477" alt="Suzuki Humming 24 紅金配色實物圖" loading="lazy" />
+                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/TB2qUfrlVXXXXXdXpXXXXXXXXXX__53161374_83257f37-c785-4302-bdc4-0b1276633029.jpg?v=1592537477" alt="Suzuki Humming 24 红金配色实物图" loading="lazy" />
                 </div>
                 <div class="photo-caption">
-                  <span>通利官網實物圖</span>
-                  <span>點擊放大 ⊕</span>
+                  <span>通利官网实物图</span>
+                  <span>点击放大 ⊕</span>
                 </div>
               </div>
               <div>
                 <div class="spec-sheet">
                   <div class="spec-row">
-                    <span class="spec-label">💰 價格</span>
-                    <span class="spec-value"><strong>HK$416</strong>（原價 HK$520；若門市無折扣超 500 則換回 21 孔）</span>
+                    <span class="spec-label">💰 价格</span>
+                    <span class="spec-value"><strong>HK$416</strong>（原价 HK$520；若门市无折扣超 500 则换回 21 孔）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🏷️ 規格／貨號</span>
+                    <span class="spec-label">🏷️ 规格／货号</span>
                     <span class="spec-value">
-                      24 孔複音 · C 調 ｜ <span class="sku-code">S26-SU24/HM/C</span>
-                      <button class="btn btn-ghost copy-btn" data-copy="S26-SU24/HM/C" type="button">複製貨號</button>
+                      24 孔复音 · C 调 ｜ <span class="sku-code">S26-SU24/HM/C</span>
+                      <button class="btn btn-ghost copy-btn" data-copy="S26-SU24/HM/C" type="button">复制货号</button>
                     </span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📍 購買地點</span>
-                    <span class="spec-value"><strong>通利琴行 灣仔旗艦店</strong>（告士打道 144–149 號 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
+                    <span class="spec-label">📍 购买地点</span>
+                    <span class="spec-value"><strong>通利琴行 湾仔旗舰店</strong>（告士打道 144–149 号 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📦 實查庫存</span>
-                    <span class="spec-value"><strong style="color:var(--pine);">灣仔店 C 調可提供</strong>（12/21 晚官網實核）</span>
+                    <span class="spec-label">📦 实查库存</span>
+                    <span class="spec-value"><strong style="color:var(--pine);">湾仔店 C 调可提供</strong>（12/21 晚官网实核）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🔗 相關 Link</span>
+                    <span class="spec-label">🔗 相关 Link</span>
                     <span class="spec-value inline-actions">
-                      <a class="btn btn-primary" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-tremolo-humming-harmonica?variant=34673779081371" target="_blank" rel="noopener">查看商品詳情 ↗</a>
-                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">門店資訊 ↗</a>
+                      <a class="btn btn-primary" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-tremolo-humming-harmonica?variant=34673779081371" target="_blank" rel="noopener">查看商品详情 ↗</a>
+                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">门店资讯 ↗</a>
                     </span>
                   </div>
                 </div>
                 <ul class="notes-list">
-                  <li><strong>實物配色極喜慶</strong>：朱紅琴格配金黃銅簧板與銀色蓋板，兼具壽禮儀式感與日製工藝細膩度，同樣帶有象牙白 Do 音定位標。</li>
-                  <li><strong>唯一權衡</strong>：琴身比 21 孔略長約 1.5 cm，且原價 HK$520 略超預算線，現場核實折扣價為 HK$416 左右再入手。</li>
+                  <li><strong>实物配色极喜庆</strong>：朱红琴格配金黄铜簧板与银色盖板，兼具寿礼仪式感与日制工艺细腻度，同样带有象牙白 Do 音定位标。</li>
+                  <li><strong>唯一权衡</strong>：琴身比 21 孔略长约 1.5 cm，且原价 HK$520 略超预算线，现场核实折扣价为 HK$416 左右再入手。</li>
                 </ul>
               </div>
             </div>
@@ -847,57 +1497,57 @@
           <article class="item-card tier-top" id="card-band21" data-cat="tremolo">
             <div class="card-head">
               <div class="card-title-group">
-                <span class="badge badge-gold">★ 古典黑金硬盒 · 零心理壓力</span>
+                <span class="badge badge-gold">★ 古典黑金硬盒 · 零心理压力</span>
                 <h3>Tombo Band 21（No.3121 蜻蜓牌）</h3>
-                <p class="card-sub">百年日本蜻蜓老牌 21 孔複音 · C 調 · 復古黑底金線硬盒與朱紅印章</p>
+                <p class="card-sub">百年日本蜻蜓老牌 21 孔复音 · C 调 · 复古黑底金线硬盒与朱红印章</p>
               </div>
               <div class="card-price-hero">
                 <div class="now">HK$279</div>
-                <div class="orig">原價 HK$310</div>
+                <div class="orig">原价 HK$310</div>
               </div>
             </div>
             <div class="card-body">
-              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/tombo-tremolo-3121-band-21-d.jpg?v=1587461402" data-title="Tombo Band 21 No.3121（HK$279｜貨號 T02-3121）">
+              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/tombo-tremolo-3121-band-21-d.jpg?v=1587461402" data-title="Tombo Band 21 No.3121（HK$279｜货号 T02-3121）">
                 <div class="photo-frame">
-                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/tombo-tremolo-3121-band-21-d.jpg?v=1587461402" alt="Tombo Band 21 黑金復古硬盒實物圖" loading="lazy" />
+                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/tombo-tremolo-3121-band-21-d.jpg?v=1587461402" alt="Tombo Band 21 黑金复古硬盒实物图" loading="lazy" />
                 </div>
                 <div class="photo-caption">
-                  <span>通利官網實物圖</span>
-                  <span>點擊放大 ⊕</span>
+                  <span>通利官网实物图</span>
+                  <span>点击放大 ⊕</span>
                 </div>
               </div>
               <div>
                 <div class="spec-sheet">
                   <div class="spec-row">
-                    <span class="spec-label">💰 價格</span>
-                    <span class="spec-value"><strong>HK$279</strong>（原價 HK$310，哪怕按原價也完全不超預算）</span>
+                    <span class="spec-label">💰 价格</span>
+                    <span class="spec-value"><strong>HK$279</strong>（原价 HK$310，哪怕按原价也完全不超预算）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🏷️ 規格／貨號</span>
+                    <span class="spec-label">🏷️ 规格／货号</span>
                     <span class="spec-value">
-                      21 孔複音 · C 調 ｜ <span class="sku-code">T02-3121</span>
-                      <button class="btn btn-ghost copy-btn" data-copy="T02-3121" type="button">複製貨號</button>
+                      21 孔复音 · C 调 ｜ <span class="sku-code">T02-3121</span>
+                      <button class="btn btn-ghost copy-btn" data-copy="T02-3121" type="button">复制货号</button>
                     </span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📍 購買地點</span>
-                    <span class="spec-value"><strong>通利琴行 灣仔旗艦店</strong>（告士打道 144–149 號 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
+                    <span class="spec-label">📍 购买地点</span>
+                    <span class="spec-value"><strong>通利琴行 湾仔旗舰店</strong>（告士打道 144–149 号 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📦 實查庫存</span>
-                    <span class="spec-value"><strong style="color:var(--pine);">灣仔店 C 調可提供</strong>（12/21 晚官網實核）</span>
+                    <span class="spec-label">📦 实查库存</span>
+                    <span class="spec-value"><strong style="color:var(--pine);">湾仔店 C 调可提供</strong>（12/21 晚官网实核）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🔗 相關 Link</span>
+                    <span class="spec-label">🔗 相关 Link</span>
                     <span class="spec-value inline-actions">
-                      <a class="btn btn-pine" href="https://www.tomleemusic.com.hk/collections/harmonica/products/tombo-3121-tremolo-harmonica?variant=33433984860219" target="_blank" rel="noopener">查看商品詳情 ↗</a>
-                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">門店資訊 ↗</a>
+                      <a class="btn btn-pine" href="https://www.tomleemusic.com.hk/collections/harmonica/products/tombo-3121-tremolo-harmonica?variant=33433984860219" target="_blank" rel="noopener">查看商品详情 ↗</a>
+                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">门店资讯 ↗</a>
                     </span>
                   </div>
                 </div>
                 <ul class="notes-list">
-                  <li><strong>老派古典審美拉滿</strong>：百年蜻蜓牌（始於 1917），外盒是極雅緻的黑金線條配朱紅蜻蜓印章，與喜愛古董、舊物的氣質高度合拍。</li>
-                  <li><strong>價錢最輕盈</strong>：不到三百港幣，長輩收下毫無心理負擔，同時是正牌高品質 21 孔複音入門標竿。</li>
+                  <li><strong>老派古典审美拉满</strong>：百年蜻蜓牌（始于 1917），外盒是极雅致的黑金线条配朱红蜻蜓印章，与喜爱古董、旧物的气质高度合拍。</li>
+                  <li><strong>价钱最轻盈</strong>：不到三百港币，长辈收下毫无心理负担，同时是正牌高品质 21 孔复音入门标杆。</li>
                 </ul>
               </div>
             </div>
@@ -906,58 +1556,58 @@
           <article class="item-card tier-top" id="card-premium21" data-cat="tremolo">
             <div class="card-head">
               <div class="card-title-group">
-                <span class="badge badge-gold">進階仿木音色 · 需核實門市折扣</span>
+                <span class="badge badge-gold">进阶仿木音色 · 需核实门市折扣</span>
                 <h3>Tombo Premium 21（No.3521）</h3>
-                <p class="card-sub">21 孔複音進階款 · C 調 · 兩側古銅金色裝飾＋仿木格溫潤音色</p>
+                <p class="card-sub">21 孔复音进阶款 · C 调 · 两侧古铜金色装饰＋仿木格温润音色</p>
               </div>
               <div class="card-price-hero">
                 <div class="now">HK$486</div>
-                <div class="orig">原價 HK$540</div>
+                <div class="orig">原价 HK$540</div>
               </div>
             </div>
             <div class="card-body">
-              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/5b448787Nd67f23ef_b3f14ca2-8e01-4cbe-a053-111c9aabfa53.jpg?v=1592537563" data-title="Tombo Premium 21 No.3521（HK$486｜貨號 T02-3521/C）">
+              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/5b448787Nd67f23ef_b3f14ca2-8e01-4cbe-a053-111c9aabfa53.jpg?v=1592537563" data-title="Tombo Premium 21 No.3521（HK$486｜货号 T02-3521/C）">
                 <div class="photo-frame">
-                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/5b448787Nd67f23ef_b3f14ca2-8e01-4cbe-a053-111c9aabfa53.jpg?v=1592537563" alt="Tombo Premium 21 實物圖" loading="lazy" />
+                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/5b448787Nd67f23ef_b3f14ca2-8e01-4cbe-a053-111c9aabfa53.jpg?v=1592537563" alt="Tombo Premium 21 实物图" loading="lazy" />
                 </div>
                 <div class="photo-caption">
-                  <span>通利官網實物圖</span>
-                  <span>點擊放大 ⊕</span>
+                  <span>通利官网实物图</span>
+                  <span>点击放大 ⊕</span>
                 </div>
               </div>
               <div>
                 <div class="spec-sheet">
                   <div class="spec-row">
-                    <span class="spec-label">💰 價格</span>
-                    <span class="spec-value"><strong>HK$486</strong>（原價 HK$540；<strong>門市無折扣超 500 即放棄</strong>）</span>
+                    <span class="spec-label">💰 价格</span>
+                    <span class="spec-value"><strong>HK$486</strong>（原价 HK$540；<strong>门市无折扣超 500 即放弃</strong>）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🏷️ 規格／貨號</span>
+                    <span class="spec-label">🏷️ 规格／货号</span>
                     <span class="spec-value">
-                      21 孔複音 · C 調 ｜ <span class="sku-code">T02-3521/C</span>
-                      <button class="btn btn-ghost copy-btn" data-copy="T02-3521/C" type="button">複製貨號</button>
+                      21 孔复音 · C 调 ｜ <span class="sku-code">T02-3521/C</span>
+                      <button class="btn btn-ghost copy-btn" data-copy="T02-3521/C" type="button">复制货号</button>
                     </span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📍 購買地點</span>
-                    <span class="spec-value"><strong>通利琴行 灣仔旗艦店</strong>（告士打道 144–149 號 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
+                    <span class="spec-label">📍 购买地点</span>
+                    <span class="spec-value"><strong>通利琴行 湾仔旗舰店</strong>（告士打道 144–149 号 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📦 實查庫存</span>
-                    <span class="spec-value"><strong style="color:var(--pine);">灣仔店 C 調可提供</strong>（12/21 晚官網實核）</span>
+                    <span class="spec-label">📦 实查库存</span>
+                    <span class="spec-value"><strong style="color:var(--pine);">湾仔店 C 调可提供</strong>（12/21 晚官网实核）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🔗 相關 Link</span>
+                    <span class="spec-label">🔗 相关 Link</span>
                     <span class="spec-value inline-actions">
-                      <a class="btn btn-pine" href="https://www.tomleemusic.com.hk/collections/harmonica/products/tombo-tremolo-diatonic-harmonica-3521?variant=34673790812315" target="_blank" rel="noopener">查看商品詳情 ↗</a>
-                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">門店資訊 ↗</a>
+                      <a class="btn btn-pine" href="https://www.tomleemusic.com.hk/collections/harmonica/products/tombo-tremolo-diatonic-harmonica-3521?variant=34673790812315" target="_blank" rel="noopener">查看商品详情 ↗</a>
+                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">门店资讯 ↗</a>
                     </span>
                   </div>
                 </div>
                 <ul class="notes-list">
-                  <li><strong>最接近老式木格古董音色</strong>：以樹脂琴格精密模擬傳統楓木音色，免去木格受潮膨脹煩惱；琴身兩側帶古銅金色點綴，附硬盒與琴布。</li>
+                  <li><strong>最接近老式木格古董音色</strong>：以树脂琴格精密模拟传统枫木音色，免去木格受潮膨胀烦恼；琴身两侧带古铜金色点缀，附硬盒与琴布。</li>
                 </ul>
-                <div class="tip-strip">預算提醒：門市若按原價 HK$540 售賣，直接改買上面的 Suzuki Humming 21（HK$320）或 Tombo Band 21（HK$279）。</div>
+                <div class="tip-strip">预算提醒：门市若按原价 HK$540 售卖，直接改买上面的 Suzuki Humming 21（HK$320）或 Tombo Band 21（HK$279）。</div>
               </div>
             </div>
           </article>
@@ -966,66 +1616,66 @@
 
       <div class="section-group" data-group="diatonic">
         <div class="section-title">
-          <h2>貳 · 10 孔單音精選：小巧揣兜／精緻禮盒（2 款）</h2>
-          <span class="section-note">若傾向小巧隨身或更看重禮盒氣質，只從這兩支選</span>
+          <h2>贰 · 10 孔单音精选：小巧揣兜／精致礼盒（2 款）</h2>
+          <span class="section-note">若倾向小巧随身或更看重礼盒气质，只从这两支选</span>
         </div>
 
         <div class="cards-stack">
           <article class="item-card tier-red" id="card-golden" data-cat="diatonic">
             <div class="card-head">
               <div class="card-title-group">
-                <span class="badge badge-red">★ 10 孔唯一首選 · 啞光酒紅硬盒</span>
+                <span class="badge badge-red">★ 10 孔唯一首选 · 哑光酒红硬盒</span>
                 <h3>Hohner Golden Melody Progressive</h3>
-                <p class="card-sub">德國製 10 孔單音口琴 · C 調 · 2023 全圓潤改款 · 平均律適合單音旋律</p>
+                <p class="card-sub">德国制 10 孔单音口琴 · C 调 · 2023 全圆润改款 · 平均律适合单音旋律</p>
               </div>
               <div class="card-price-hero">
                 <div class="now">HK$360</div>
-                <div class="orig">原價 HK$400</div>
+                <div class="orig">原价 HK$400</div>
               </div>
             </div>
             <div class="card-body">
-              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/golden-melody_06.jpg?v=1680238345" data-title="Hohner Golden Melody Progressive（HK$360｜貨號 H06-M54401X/C）">
+              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/golden-melody_06.jpg?v=1680238345" data-title="Hohner Golden Melody Progressive（HK$360｜货号 H06-M54401X/C）">
                 <div class="photo-frame">
-                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/golden-melody_06.jpg?v=1680238345" alt="Hohner Golden Melody Progressive 實物圖" loading="lazy" />
+                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/golden-melody_06.jpg?v=1680238345" alt="Hohner Golden Melody Progressive 实物图" loading="lazy" />
                 </div>
                 <div class="photo-caption">
-                  <span>通利官網實物圖</span>
-                  <span>點擊放大 ⊕</span>
+                  <span>通利官网实物图</span>
+                  <span>点击放大 ⊕</span>
                 </div>
               </div>
               <div>
                 <div class="spec-sheet">
                   <div class="spec-row">
-                    <span class="spec-label">💰 價格</span>
-                    <span class="spec-value"><strong>HK$360</strong>（原價 HK$400，原價也在 HK$500 內）</span>
+                    <span class="spec-label">💰 价格</span>
+                    <span class="spec-value"><strong>HK$360</strong>（原价 HK$400，原价也在 HK$500 内）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🏷️ 規格／貨號</span>
+                    <span class="spec-label">🏷️ 规格／货号</span>
                     <span class="spec-value">
-                      10 孔單音 · C 調 ｜ <span class="sku-code">H06-M54401X/C</span>
-                      <button class="btn btn-ghost copy-btn" data-copy="H06-M54401X/C" type="button">複製貨號</button>
+                      10 孔单音 · C 调 ｜ <span class="sku-code">H06-M54401X/C</span>
+                      <button class="btn btn-ghost copy-btn" data-copy="H06-M54401X/C" type="button">复制货号</button>
                     </span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📍 購買地點</span>
-                    <span class="spec-value"><strong>通利琴行 灣仔旗艦店</strong>（告士打道 144–149 號 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
+                    <span class="spec-label">📍 购买地点</span>
+                    <span class="spec-value"><strong>通利琴行 湾仔旗舰店</strong>（告士打道 144–149 号 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📦 實查庫存</span>
-                    <span class="spec-value"><strong style="color:var(--pine);">灣仔店 C 調可提供</strong>（認準盒角 C 調，別拿成 G／A）</span>
+                    <span class="spec-label">📦 实查库存</span>
+                    <span class="spec-value"><strong style="color:var(--pine);">湾仔店 C 调可提供</strong>（认准盒角 C 调，别拿成 G／A）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🔗 相關 Link</span>
+                    <span class="spec-label">🔗 相关 Link</span>
                     <span class="spec-value inline-actions">
-                      <a class="btn btn-primary" href="https://www.tomleemusic.com.hk/collections/harmonica/products/hohner-golden-melody-progressive-diatonic-harmonica?variant=43785507045597" target="_blank" rel="noopener">查看商品詳情 ↗</a>
-                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">門店資訊 ↗</a>
+                      <a class="btn btn-primary" href="https://www.tomleemusic.com.hk/collections/harmonica/products/hohner-golden-melody-progressive-diatonic-harmonica?variant=43785507045597" target="_blank" rel="noopener">查看商品详情 ↗</a>
+                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">门店资讯 ↗</a>
                     </span>
                   </div>
                 </div>
                 <ul class="notes-list">
-                  <li><strong>原三選一中唯一可買</strong>：德國原產，2023 Progressive 新版全圓弧收邊不刮唇、氣密優秀，採用平均律（Equal Temperament），單音旋律比傳統布魯斯琴更準。</li>
+                  <li><strong>原三选一中唯一可买</strong>：德国原产，2023 Progressive 新版全圆弧收边不刮唇、气密优秀，采用平均律（Equal Temperament），单音旋律比传统布鲁斯琴更准。</li>
                 </ul>
-                <div class="tip-strip">驗圖加分技巧：買完記得<strong>抽掉最外層印著「FREE Online lessons」的超市掛卡紙套</strong>，裡面是一只質感極佳的純啞光酒紅色翻蓋硬禮盒！</div>
+                <div class="tip-strip">验图加分技巧：买完记得<strong>抽掉最外层印着「FREE Online lessons」的超市挂卡纸套</strong>，里面是一只质感极佳的纯哑光酒红色翻盖硬礼盒！</div>
               </div>
             </div>
           </article>
@@ -1033,57 +1683,57 @@
           <article class="item-card tier-top" id="card-olive" data-cat="diatonic">
             <div class="card-head">
               <div class="card-title-group">
-                <span class="badge badge-gold">古董氣質首選 · 橄欖綠烤漆</span>
+                <span class="badge badge-gold">古董气质首选 · 橄榄绿烤漆</span>
                 <h3>Suzuki Olive C-20</h3>
-                <p class="card-sub">日本製 10 孔單音 · C 調 · 金屬橄欖綠配金字＋天然木纖維樹脂琴格</p>
+                <p class="card-sub">日本制 10 孔单音 · C 调 · 金属橄榄绿配金字＋天然木纤维树脂琴格</p>
               </div>
               <div class="card-price-hero">
                 <div class="now">HK$288</div>
-                <div class="orig">原價 HK$320</div>
+                <div class="orig">原价 HK$320</div>
               </div>
             </div>
             <div class="card-body">
-              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/51uJMqfeOPL._AC_SL1000_26fa2178-f20d-401b-981b-f574511aaffd.jpg?v=1592537453" data-title="Suzuki Olive C-20（HK$288｜貨號 S26-C20/C）">
+              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/51uJMqfeOPL._AC_SL1000_26fa2178-f20d-401b-981b-f574511aaffd.jpg?v=1592537453" data-title="Suzuki Olive C-20（HK$288｜货号 S26-C20/C）">
                 <div class="photo-frame">
-                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/51uJMqfeOPL._AC_SL1000_26fa2178-f20d-401b-981b-f574511aaffd.jpg?v=1592537453" alt="Suzuki Olive C-20 橄欖綠實物圖" loading="lazy" />
+                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/51uJMqfeOPL._AC_SL1000_26fa2178-f20d-401b-981b-f574511aaffd.jpg?v=1592537453" alt="Suzuki Olive C-20 橄榄绿实物图" loading="lazy" />
                 </div>
                 <div class="photo-caption">
-                  <span>通利官網實物圖</span>
-                  <span>點擊放大 ⊕</span>
+                  <span>通利官网实物图</span>
+                  <span>点击放大 ⊕</span>
                 </div>
               </div>
               <div>
                 <div class="spec-sheet">
                   <div class="spec-row">
-                    <span class="spec-label">💰 價格</span>
-                    <span class="spec-value"><strong>HK$288</strong>（原價 HK$320，性價比極高）</span>
+                    <span class="spec-label">💰 价格</span>
+                    <span class="spec-value"><strong>HK$288</strong>（原价 HK$320，性价比极高）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🏷️ 規格／貨號</span>
+                    <span class="spec-label">🏷️ 规格／货号</span>
                     <span class="spec-value">
-                      10 孔單音 · C 調 ｜ <span class="sku-code">S26-C20/C</span>
-                      <button class="btn btn-ghost copy-btn" data-copy="S26-C20/C" type="button">複製貨號</button>
+                      10 孔单音 · C 调 ｜ <span class="sku-code">S26-C20/C</span>
+                      <button class="btn btn-ghost copy-btn" data-copy="S26-C20/C" type="button">复制货号</button>
                     </span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📍 購買地點</span>
-                    <span class="spec-value"><strong>通利琴行 灣仔旗艦店</strong>（告士打道 144–149 號 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
+                    <span class="spec-label">📍 购买地点</span>
+                    <span class="spec-value"><strong>通利琴行 湾仔旗舰店</strong>（告士打道 144–149 号 · 11:00–20:00 · <a class="table-link" href="tel:+85225190238">2519 0238</a>）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📦 實查庫存</span>
-                    <span class="spec-value"><strong style="color:var(--pine);">灣仔店 C 調可提供</strong>（12/21 晚官網實核）</span>
+                    <span class="spec-label">📦 实查库存</span>
+                    <span class="spec-value"><strong style="color:var(--pine);">湾仔店 C 调可提供</strong>（12/21 晚官网实核）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🔗 相關 Link</span>
+                    <span class="spec-label">🔗 相关 Link</span>
                     <span class="spec-value inline-actions">
-                      <a class="btn btn-pine" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-olive-harmonica?variant=34673775280283" target="_blank" rel="noopener">查看商品詳情 ↗</a>
-                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">門店資訊 ↗</a>
+                      <a class="btn btn-pine" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-olive-harmonica?variant=34673775280283" target="_blank" rel="noopener">查看商品详情 ↗</a>
+                      <a class="btn" href="https://www.tomleemusic.com.hk/pages/storelocation-wn" target="_blank" rel="noopener">门店资讯 ↗</a>
                     </span>
                   </div>
                 </div>
                 <ul class="notes-list">
-                  <li><strong>極貼「愛古董」審美</strong>：金屬橄欖綠光澤加纖細金字，配 50% 天然木纖維複合琴格，握在手裡溫潤沉靜像一件老玉器。</li>
-                  <li><strong>唯一短板</strong>：原配軟布袋而非翻蓋硬盒，拆箱儀式感略遜 Golden Melody 紅硬盒。</li>
+                  <li><strong>极贴「爱古董」审美</strong>：金属橄榄绿光泽加纤细金字，配 50% 天然木纤维复合琴格，握在手里温润沉静像一件老玉器。</li>
+                  <li><strong>唯一短板</strong>：原配软布袋而非翻盖硬盒，拆箱仪式感略逊 Golden Melody 红硬盒。</li>
                 </ul>
               </div>
             </div>
@@ -1093,57 +1743,57 @@
 
       <div class="section-group" data-group="avoid">
         <div class="section-title">
-          <h2>參 · 原三選一對照排雷（2 款，不作優先）</h2>
-          <span class="section-note">留作現場對照，清楚看出為何應淘汰 SHINOBIX 與淡化 Beatles</span>
+          <h2>参 · 原三选一对照排雷（2 款，不作优先）</h2>
+          <span class="section-note">留作现场对照，清楚看出为何应淘汰 SHINOBIX 与淡化 Beatles</span>
         </div>
 
         <div class="cards-stack">
           <article class="item-card tier-avoid" id="card-beatles" data-cat="avoid">
             <div class="card-head">
               <div class="card-title-group">
-                <span class="badge badge-warn">僅作缺貨備胎 · 舊款結構</span>
+                <span class="badge badge-warn">仅作缺货备胎 · 旧款结构</span>
                 <h3>Hohner The Beatles</h3>
-                <p class="card-sub">10 孔單音 · C 調 · 舊款 MS 夾層結構 · 樂隊主題聯名包裝</p>
+                <p class="card-sub">10 孔单音 · C 调 · 旧款 MS 夹层结构 · 乐队主题联名包装</p>
               </div>
               <div class="card-price-hero">
                 <div class="now" style="color:var(--slate);">HK$312</div>
-                <div class="orig">原價 HK$390</div>
+                <div class="orig">原价 HK$390</div>
               </div>
             </div>
             <div class="card-body">
-              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/Beatles-MS-04.jpg?v=1663656878" data-title="Hohner The Beatles（HK$312｜貨號 H06-M196001X）">
+              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/Beatles-MS-04.jpg?v=1663656878" data-title="Hohner The Beatles（HK$312｜货号 H06-M196001X）">
                 <div class="photo-frame">
-                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/Beatles-MS-04.jpg?v=1663656878" alt="Hohner The Beatles 實物圖" loading="lazy" />
+                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/Beatles-MS-04.jpg?v=1663656878" alt="Hohner The Beatles 实物图" loading="lazy" />
                 </div>
                 <div class="photo-caption">
-                  <span>通利官網實物圖</span>
-                  <span>點擊放大 ⊕</span>
+                  <span>通利官网实物图</span>
+                  <span>点击放大 ⊕</span>
                 </div>
               </div>
               <div>
                 <div class="spec-sheet">
                   <div class="spec-row">
-                    <span class="spec-label">💰 價格</span>
-                    <span class="spec-value"><strong>HK$312</strong>（原價 HK$390）</span>
+                    <span class="spec-label">💰 价格</span>
+                    <span class="spec-value"><strong>HK$312</strong>（原价 HK$390）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🏷️ 規格／貨號</span>
-                    <span class="spec-value">10 孔單音 · C 調 ｜ <span class="sku-code">H06-M196001X</span></span>
+                    <span class="spec-label">🏷️ 规格／货号</span>
+                    <span class="spec-value">10 孔单音 · C 调 ｜ <span class="sku-code">H06-M196001X</span></span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📍 購買地點</span>
-                    <span class="spec-value">通利琴行 灣仔旗艦店（告士打道 144–149 號 · 11:00–20:00）</span>
+                    <span class="spec-label">📍 购买地点</span>
+                    <span class="spec-value">通利琴行 湾仔旗舰店（告士打道 144–149 号 · 11:00–20:00）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🔗 相關 Link</span>
+                    <span class="spec-label">🔗 相关 Link</span>
                     <span class="spec-value inline-actions">
-                      <a class="btn" href="https://www.tomleemusic.com.hk/collections/harmonica/products/hohner-the-beatles-diatonic-harmonica?variant=43318531784925" target="_blank" rel="noopener">查看官網對照 ↗</a>
+                      <a class="btn" href="https://www.tomleemusic.com.hk/collections/harmonica/products/hohner-the-beatles-diatonic-harmonica?variant=43318531784925" target="_blank" rel="noopener">查看官网对照 ↗</a>
                     </span>
                   </div>
                 </div>
                 <ul class="notes-list">
-                  <li><strong>結構落後於 Golden Melody</strong>：採用 Hohner 舊款 MS 夾層結構，黃銅簧板外露略刮唇，氣密性偏鬆、較費氣。</li>
-                  <li><strong>包裝偏旅遊紀念品</strong>：外卡印滿大面積樂隊人物照，在未確認對方是否為披頭四歌迷前容易顯得突兀。</li>
+                  <li><strong>结构落后于 Golden Melody</strong>：采用 Hohner 旧款 MS 夹层结构，黄铜簧板外露略刮唇，气密性偏松、较费气。</li>
+                  <li><strong>包装偏旅游纪念品</strong>：外卡印满大面积乐队人物照，在未确认对方是否为披头四歌迷前容易显得突兀。</li>
                 </ul>
               </div>
             </div>
@@ -1152,48 +1802,48 @@
           <article class="item-card tier-avoid" id="card-shinobix" data-cat="avoid">
             <div class="card-head">
               <div class="card-title-group">
-                <span class="badge badge-no">✕ 堅決淘汰 · 致命配件暗坑</span>
-                <h3>Suzuki SHINOBIX 靜音口琴（SNB-20）</h3>
-                <p class="card-sub">10 孔消音專用款 · C 調 · 附大型螺旋消音盒與拉鍊半硬包</p>
+                <span class="badge badge-no">✕ 坚决淘汰 · 致命配件暗坑</span>
+                <h3>Suzuki SHINOBIX 静音口琴（SNB-20）</h3>
+                <p class="card-sub">10 孔消音专用款 · C 调 · 附大型螺旋消音盒与拉链半硬包</p>
               </div>
               <div class="card-price-hero">
                 <div class="now" style="color:var(--slate);">HK$477</div>
-                <div class="orig">原價 HK$530</div>
+                <div class="orig">原价 HK$530</div>
               </div>
             </div>
             <div class="card-body">
-              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/5c89f6ab28ac2120_l.jpg?v=1586942048" data-title="Suzuki SHINOBIX 靜音口琴（HK$477｜貨號 S26-SNB/20 · 不建議）">
+              <div class="photo-mount" data-zoom="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/5c89f6ab28ac2120_l.jpg?v=1586942048" data-title="Suzuki SHINOBIX 静音口琴（HK$477｜货号 S26-SNB/20 · 不建议）">
                 <div class="photo-frame">
-                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/5c89f6ab28ac2120_l.jpg?v=1586942048" alt="Suzuki SHINOBIX 實物圖" loading="lazy" />
+                  <img src="https://cdn.shopify.com/s/files/1/0338/0169/9387/products/5c89f6ab28ac2120_l.jpg?v=1586942048" alt="Suzuki SHINOBIX 实物图" loading="lazy" />
                 </div>
                 <div class="photo-caption">
-                  <span>通利官網實物圖</span>
-                  <span>點擊放大 ⊕</span>
+                  <span>通利官网实物图</span>
+                  <span>点击放大 ⊕</span>
                 </div>
               </div>
               <div>
                 <div class="spec-sheet">
                   <div class="spec-row">
-                    <span class="spec-label">💰 價格</span>
-                    <span class="spec-value"><strong>HK$477</strong>（原價 HK$530，門市若無折已超 500）</span>
+                    <span class="spec-label">💰 价格</span>
+                    <span class="spec-value"><strong>HK$477</strong>（原价 HK$530，门市若无折已超 500）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🏷️ 規格／貨號</span>
-                    <span class="spec-value">10 孔消音款 · C 調 ｜ <span class="sku-code">S26-SNB/20</span></span>
+                    <span class="spec-label">🏷️ 规格／货号</span>
+                    <span class="spec-value">10 孔消音款 · C 调 ｜ <span class="sku-code">S26-SNB/20</span></span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">📍 購買地點</span>
-                    <span class="spec-value">通利琴行 灣仔旗艦店（僅供對照，不建議購入）</span>
+                    <span class="spec-label">📍 购买地点</span>
+                    <span class="spec-value">通利琴行 湾仔旗舰店（仅供对照，不建议购入）</span>
                   </div>
                   <div class="spec-row">
-                    <span class="spec-label">🔗 相關 Link</span>
+                    <span class="spec-label">🔗 相关 Link</span>
                     <span class="spec-value inline-actions">
-                      <a class="btn" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-shinobix-silent-harmonica?variant=33343859818555" target="_blank" rel="noopener">查看官網對照 ↗</a>
+                      <a class="btn" href="https://www.tomleemusic.com.hk/collections/harmonica/products/suzuki-shinobix-silent-harmonica?variant=33343859818555" target="_blank" rel="noopener">查看官网对照 ↗</a>
                     </span>
                   </div>
                 </div>
                 <div class="alert-strip">
-                  <strong>致命暗坑：</strong>官方全套包裝<strong>根本不含普通金屬蓋板</strong>！拆掉消音盒後無法直接當普通口琴正常吹出響聲，必須額外單買原廠蓋板零件。且實物厚重像黑色塑膠「忍」字玩具，完全不適合當體面生日禮。
+                  <strong>致命暗坑：</strong>官方全套包装<strong>根本不含普通金属盖板</strong>！拆掉消音盒后无法直接当普通口琴正常吹出响声，必须额外单买原厂盖板零件。且实物厚重像黑色塑胶「忍」字玩具，完全不适合当体面生日礼。
                 </div>
               </div>
             </div>
@@ -1201,32 +1851,33 @@
         </div>
       </div>
 
-      <section class="clerk-box" aria-label="進店問店員粵語便箋">
+      <section class="clerk-box" aria-label="进店问店员粤语便笺">
         <div class="clerk-box-head">
-          <h3>🗣️ 明早 11:00 進灣仔通利 · 給店員看／照讀便箋</h3>
-          <button class="btn btn-primary copy-btn" data-copy-target="clerk-script" type="button">一鍵複製問法</button>
+          <h3>🗣️ 明早 11:00 进湾仔通利 · 给店员看／照读便笺</h3>
+          <button class="btn btn-primary copy-btn" data-copy-target="clerk-script" type="button">一键复制问法</button>
         </div>
-        <pre class="script-pre" id="clerk-script">唔該，我想睇幾支 C 調口琴實物比較吓：
-1. Suzuki Humming 21 孔複音 C 調，貨號 S26-SU21/HM/C（同埋睇埋 24 孔紅格 S26-SU24/HM/C）
-2. Tombo Band 21 孔複音 C 調，貨號 T02-3121
-3. Hohner Golden Melody Progressive 10 孔 C 調，貨號 H06-M54401X/C
+        <p class="clerk-hint">点顶端「繁體」可一键切为香港店员更习惯的繁体版</p>
+        <pre class="script-pre" id="clerk-script">唔该，我想睇几支 C 调口琴实物比较吓：
+1. Suzuki Humming 21 孔复音 C 调，货号 S26-SU21/HM/C（同埋睇埋 24 孔红格 S26-SU24/HM/C）
+2. Tombo Band 21 孔复音 C 调，货号 T02-3121
+3. Hohner Golden Melody Progressive 10 孔 C 调，货号 H06-M54401X/C
 
-請問有冇全新未試吹、連原裝硬盒現貨？依家門市實價各係幾多？</pre>
+请问有冇全新未试吹、连原装硬盒现货？依家门市实价各系几多？</pre>
       </section>
 
       <footer class="colophon">
-        <span>灣仔實地選琴手札 · 價格與庫存均於 2026-12-21 晚間核自通利琴行官網</span>
-        <span>實物點擊可放大檢視 · 所有購買連結均直連官方頁面</span>
+        <span>湾仔实地选琴手札 · 价格与库存均于 2026-12-21 晚间核自通利琴行官网</span>
+        <span>实物点击可放大检视 · 所有购买链接均直连官方页面</span>
       </footer>
     </div>
   </main>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="實物大圖預覽">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="实物大图预览">
     <div class="lightbox-card">
-      <img id="lightbox-img" src="" alt="放大預覽圖" />
+      <img id="lightbox-img" src="" alt="放大预览图" />
       <div class="lightbox-bar">
         <span id="lightbox-title"></span>
-        <button class="btn" id="lightbox-close" type="button">關閉 ✕</button>
+        <button class="btn" id="lightbox-close" type="button">关闭 ✕</button>
       </div>
     </div>
   </div>
@@ -1235,6 +1886,10 @@
 
   <script>
     (function () {
+      const TC_MAP = {"10 孔单音 · C 调 · 旧款 MS 夹层结构 · 乐队主题联名包装":"10 孔單音 · C 調 · 舊款 MS 夾層結構 · 樂隊主題聯名包裝","10 孔单音 · C 调 ｜":"10 孔單音 · C 調 ｜","10 孔消音专用款 · C 调 · 附大型螺旋消音盒与拉链半硬包":"10 孔消音專用款 · C 調 · 附大型螺旋消音盒與拉鍊半硬包","10 孔消音款 · C 调 ｜":"10 孔消音款 · C 調 ｜","10孔唯一首选":"10孔唯一首選","10孔单音 C":"10孔單音 C","10孔消音 C":"10孔消音 C","21 孔复音 · C 调 ｜":"21 孔複音 · C 調 ｜","21 孔复音进阶款 · C 调 · 两侧古铜金色装饰＋仿木格温润音色":"21 孔複音進階款 · C 調 · 兩側古銅金色裝飾＋仿木格溫潤音色","21孔复音 C":"21孔複音 C","21／24 孔复音 C 调":"21／24 孔複音 C 調","24 孔复音 · C 调 ｜":"24 孔複音 · C 調 ｜","24孔复音 C":"24孔複音 C","A1 出口步行约 5 分钟":"A1 出口步行約 5 分鐘","Do (C) 音标记":"Do (C) 音標記","Google Maps 导航 ↗":"Google Maps 導航 ↗","No. 2026-12-22 · 香港湾仔实地选琴手札 · 预算 HK$270–500":"No. 2026-12-22 · 香港灣仔實地選琴手札 · 預算 HK$270–500","SHINOBIX（HK$477）无普通金属盖板，坚决淘汰。":"SHINOBIX（HK$477）無普通金屬蓋板，堅決淘汰。","Suzuki SHINOBIX 静音口琴（SNB-20）":"Suzuki SHINOBIX 靜音口琴（SNB-20）","Suzuki SHINOBIX 静音款":"Suzuki SHINOBIX 靜音款","Tombo Band 21（No.3121 蜻蜓牌）":"Tombo Band 21（No.3121 蜻蜓牌）","◆ 10 孔单音 · 想小巧揣兜＋纯红硬礼盒":"◆ 10 孔單音 · 想小巧揣兜＋純紅硬禮盒","◆ 十孔精选 (2)":"◆ 十孔精選 (2)","★ 10 孔唯一首选 · 哑光酒红硬盒":"★ 10 孔唯一首選 · 啞光酒紅硬盒","★ 古典黑金硬盒 · 零心理压力":"★ 古典黑金硬盒 · 零心理壓力","★ 寿礼颜值之最 · 红金配色":"★ 壽禮顏值之最 · 紅金配色","★ 最推 · 想一拿到就能吹出粤语／中文老歌":"★ 最推 · 想一拿到就能吹出粵語／中文老歌","★ 复音首选 (4)":"★ 複音首選 (4)","★ 香港复音最稳首选":"★ 香港複音最穩首選","✕ 坚决淘汰 · 致命配件暗坑":"✕ 堅決淘汰 · 致命配件暗坑","✕ 避坑对照 (2)":"✕ 避坑對照 (2)","、喜庆红金款":"、喜慶紅金款","。10 孔天生缺低音 Fa／La，香港 60+ 岁入门 90% 用复音口琴。":"。10 孔天生缺低音 Fa／La，香港 60+ 歲入門 90% 用複音口琴。","一键复制问法":"一鍵複製問法","下列 8 款 C 调 12/21 晚官网均显示「可提供」":"下列 8 款 C 調 12/21 晚官網均顯示「可提供」","仿木温润进阶":"仿木溫潤進階","仅作缺货备胎":"僅作缺貨備胎","仅作缺货备胎 · 旧款结构":"僅作缺貨備胎 · 舊款結構","价钱最轻盈":"價錢最輕盈","全览速查对比表":"全覽速查對比表","全部 8 款":"全部 8 款","包装偏旅游纪念品":"包裝偏旅遊紀念品","原三选一中只推荐":"原三選一中只推薦","原三选一中唯一可买":"原三選一中唯一可買","原价 HK$310":"原價 HK$310","原价 HK$320":"原價 HK$320","原价 HK$390":"原價 HK$390","原价 HK$400":"原價 HK$400","原价 HK$520":"原價 HK$520","原价 HK$530":"原價 HK$530","原价 HK$540":"原價 HK$540","参 · 原三选一对照排雷（2 款，不作优先）":"參 · 原三選一對照排雷（2 款，不作優先）","参考价 / 原价":"參考價 / 原價","口琴选购手札 · C 调实物对比":"口琴選購手札 · C 調實物對比","古典轻预算":"古典輕預算","古董橄榄绿":"古董橄欖綠","古董气质首选 · 橄榄绿烤漆":"古董氣質首選 · 橄欖綠烤漆","唔该，我想睇几支 C 调口琴实物比较吓：\n1. Suzuki Humming 21 孔复音 C 调，货号 S26-SU21/HM/C（同埋睇埋 24 孔红格 S26-SU24/HM/C）\n2. Tombo Band 21 孔复音 C 调，货号 T02-3121\n3. Hohner Golden Melody Progressive 10 孔 C 调，货号 H06-M54401X/C\n\n请问有冇全新未试吹、连原装硬盒现货？依家门市实价各系几多？":"唔該，我想睇幾支 C 調口琴實物比較吓：\n1. Suzuki Humming 21 孔複音 C 調，貨號 S26-SU21/HM/C（同埋睇埋 24 孔紅格 S26-SU24/HM/C）\n2. Tombo Band 21 孔複音 C 調，貨號 T02-3121\n3. Hohner Golden Melody Progressive 10 孔 C 調，貨號 H06-M54401X/C\n\n請問有冇全新未試吹、連原裝硬盒現貨？依家門市實價各係幾多？","唯一权衡":"唯一權衡","唯一短板":"唯一短板","型号（点击跳实物卡）":"型號（點擊跳實物卡）","坚决淘汰":"堅決淘汰","壹 · 香港长辈入门最推：21／24 孔复音 C 调（4 款）":"壹 · 香港長輩入門最推：21／24 孔複音 C 調（4 款）","官方全套包装":"官方全套包裝","官网详情 Link":"官網詳情 Link","官网详情 ↗":"官網詳情 ↗","实":"實","实查通利琴行 127 款口琴与湾仔旗舰店 C 调库存，将 21／24 孔复音与 10 孔单音并排拆解——价格、地点、货号、官网直达链接一次标清。":"實查通利琴行 127 款口琴與灣仔旗艦店 C 調庫存，將 21／24 孔複音與 10 孔單音並排拆解——價格、地點、貨號、官網直達連結一次標清。","实物配色极喜庆":"實物配色極喜慶","实物点击可放大检视 · 所有购买链接均直连官方页面":"實物點擊可放大檢視 · 所有購買連結均直連官方頁面","德国制 10 孔单音口琴 · C 调 · 2023 全圆润改款 · 平均律适合单音旋律":"德國製 10 孔單音口琴 · C 調 · 2023 全圓潤改款 · 平均律適合單音旋律","或黑金复古盒":"或黑金復古盒","抽掉最外层印着「FREE Online lessons」的超市挂卡纸套":"抽掉最外層印著「FREE Online lessons」的超市掛卡紙套","推荐等级":"推薦等級","日本制 10 孔单音 · C 调 · 金属橄榄绿配金字＋天然木纤维树脂琴格":"日本製 10 孔單音 · C 調 · 金屬橄欖綠配金字＋天然木纖維樹脂琴格","日本制 21 孔复音口琴 · C 调 · 内建 Do (C) 音视觉定位标记":"日本製 21 孔複音口琴 · C 調 · 內建 Do (C) 音視覺定位標記","日本制 24 孔复音口琴 · C 调 · 朱红琴格＋金黄铜簧板＋象牙白 Do 标":"日本製 24 孔複音口琴 · C 調 · 朱紅琴格＋金黃銅簧板＋象牙白 Do 標","星期二（12/22 冬至）照常":"星期二（12/22 冬至）照常","最接近老式木格古董音色":"最接近老式木格古董音色","查看商品详情 ↗":"查看商品詳情 ↗","查看官网对照 ↗":"查看官網對照 ↗","根本不含普通金属盖板":"根本不含普通金屬蓋板","极贴「爱古董」审美":"極貼「愛古董」審美","极贴心初学设计":"極貼心初學設計","港铁交通":"港鐵交通","湾仔实地选琴手札 · 价格与库存均于 2026-12-21 晚间核自通利琴行官网":"灣仔實地選琴手札 · 價格與庫存均於 2026-12-21 晚間核自通利琴行官網","湾仔店 C 调可提供":"灣仔店 C 調可提供","湾仔选琴手札 · 香港 C 调口琴实物对比与购买清单":"灣仔選琴手札 · 香港 C 調口琴實物對比與購買清單","营业时间":"營業時間","琴":"琴","留作现场对照，清楚看出为何应淘汰 SHINOBIX 与淡化 Beatles":"留作現場對照，清楚看出為何應淘汰 SHINOBIX 與淡化 Beatles","百年日本蜻蜓老牌 21 孔复音 · C 调 · 复古黑底金线硬盒与朱红印章":"百年日本蜻蜓老牌 21 孔複音 · C 調 · 復古黑底金線硬盒與朱紅印章","红金寿礼颜值":"紅金壽禮顏值","结构落后于 Golden Melody":"結構落後於 Golden Melody","网店优惠价供参考；门店若回原价超 HK$500 则直接放弃换次选":"網店優惠價供參考；門店若回原價超 HK$500 則直接放棄換次選","老派古典审美拉满":"老派古典審美拉滿","致命暗坑：":"致命暗坑：","若倾向小巧随身或更看重礼盒气质，只从这两支选":"若傾向小巧隨身或更看重禮盒氣質，只從這兩支選","复制货号":"複製貨號","复音最稳首选":"複音最穩首選","货号":"貨號","贰 · 10 孔单音精选：小巧揣兜／精致礼盒（2 款）":"貳 · 10 孔單音精選：小巧揣兜／精緻禮盒（2 款）","通利口琴全部型号 ↗":"通利口琴全部型號 ↗","通利官网实物图":"通利官網實物圖","通利湾仔旗舰店官网 ↗":"通利灣仔旗艦店官網 ↗","通利琴行 湾仔旗舰店":"通利琴行 灣仔旗艦店","通利琴行 湾仔旗舰店（仅供对照，不建议购入）":"通利琴行 灣仔旗艦店（僅供對照，不建議購入）","通利琴行 湾仔旗舰店（告士打道 144–149 号 · 11:00–20:00）":"通利琴行 灣仔旗艦店（告士打道 144–149 號 · 11:00–20:00）","进阶仿木音色 · 需核实门市折扣":"進階仿木音色 · 需核實門市折扣","选":"選","金钟搭港铁 1 站至湾仔站，":"金鐘搭港鐵 1 站至灣仔站，","录":"錄","门市无折扣超 500 即放弃":"門市無折扣超 500 即放棄","门店地址":"門店地址","门店资讯 ↗":"門店資訊 ↗","门店电话":"門店電話","关闭 ✕":"關閉 ✕","音阶齐全免学压音 · 气息轻 · 自带怀旧颤音":"音階齊全免學壓音 · 氣息輕 · 自帶懷舊顫音","预算提醒：门市若按原价 HK$540 售卖，直接改买上面的 Suzuki Humming 21（HK$320）或 Tombo Band 21（HK$279）。":"預算提醒：門市若按原價 HK$540 售賣，直接改買上面的 Suzuki Humming 21（HK$320）或 Tombo Band 21（HK$279）。","类型":"類型","香港本地标准首选":"香港本地標準首選","香港湾仔告士打道 144–149 号城市大厦地下":"香港灣仔告士打道 144–149 號城市大廈地下","验图加分技巧：买完记得":"驗圖加分技巧：買完記得","点击放大 ⊕":"點擊放大 ⊕","！拆掉消音盒后无法直接当普通口琴正常吹出响声，必须额外单买原厂盖板零件。且实物厚重像黑色塑胶「忍」字玩具，完全不适合当体面生日礼。":"！拆掉消音盒後無法直接當普通口琴正常吹出響聲，必須額外單買原廠蓋板零件。且實物厚重像黑色塑膠「忍」字玩具，完全不適合當體面生日禮。","（12/21 晚官网实核）":"（12/21 晚官網實核）","（仅供查询现货，勿下网单）":"（僅供查詢現貨，勿下網單）","（原价 HK$310，哪怕按原价也完全不超预算）":"（原價 HK$310，哪怕按原價也完全不超預算）","（原价 HK$320，性价比极高）":"（原價 HK$320，性價比極高）","（原价 HK$390）":"（原價 HK$390）","（原价 HK$400，原价也在 HK$500 内）":"（原價 HK$400，原價也在 HK$500 內）","（原价 HK$400，网店优惠价，门市以现场实价为准）":"（原價 HK$400，網店優惠價，門市以現場實價為準）","（原价 HK$520；若门市无折扣超 500 则换回 21 孔）":"（原價 HK$520；若門市無折扣超 500 則換回 21 孔）","（原价 HK$530，门市若无折已超 500）":"（原價 HK$530，門市若無折已超 500）","（原价 HK$540；":"（原價 HK$540；","（告士打道 144–149 号 · 11:00–20:00 ·":"（告士打道 144–149 號 · 11:00–20:00 ·","（建议 10:50 到）":"（建議 10:50 到）","（记得抽掉外层英文挂卡）；同级可顺眼看古董橄榄绿":"（記得抽掉外層英文掛卡）；同級可順眼看古董橄欖綠","（认准盒角 C 调，别拿成 G／A）":"（認準盒角 C 調，別拿成 G／A）","，里面是一只质感极佳的纯哑光酒红色翻盖硬礼盒！":"，裡面是一只質感極佳的純啞光酒紅色翻蓋硬禮盒！","，长辈一眼找准基准音不迷路；银色盖板配素雅硬盒，低调大方。":"，長輩一眼找準基準音不迷路；銀色蓋板配素雅硬盒，低調大方。","：不到三百港币，长辈收下毫无心理负担，同时是正牌高品质 21 孔复音入门标杆。":"：不到三百港幣，長輩收下毫無心理負擔，同時是正牌高品質 21 孔複音入門標竿。","：以树脂琴格精密模拟传统枫木音色，免去木格受潮膨胀烦恼；琴身两侧带古铜金色点缀，附硬盒与琴布。":"：以樹脂琴格精密模擬傳統楓木音色，免去木格受潮膨脹煩惱；琴身兩側帶古銅金色點綴，附硬盒與琴布。","：原配软布袋而非翻盖硬盒，拆箱仪式感略逊 Golden Melody 红硬盒。":"：原配軟布袋而非翻蓋硬盒，拆箱儀式感略遜 Golden Melody 紅硬盒。","：外卡印满大面积乐队人物照，在未确认对方是否为披头四歌迷前容易显得突兀。":"：外卡印滿大面積樂隊人物照，在未確認對方是否為披頭四歌迷前容易顯得突兀。","：德国原产，2023 Progressive 新版全圆弧收边不刮唇、气密优秀，采用平均律（Equal Temperament），单音旋律比传统布鲁斯琴更准。":"：德國原產，2023 Progressive 新版全圓弧收邊不刮唇、氣密優秀，採用平均律（Equal Temperament），單音旋律比傳統布魯斯琴更準。","：采用 Hohner 旧款 MS 夹层结构，黄铜簧板外露略刮唇，气密性偏松、较费气。":"：採用 Hohner 舊款 MS 夾層結構，黃銅簧板外露略刮唇，氣密性偏鬆、較費氣。","：朱红琴格配金黄铜簧板与银色盖板，兼具寿礼仪式感与日制工艺细腻度，同样带有象牙白 Do 音定位标。":"：朱紅琴格配金黃銅簧板與銀色蓋板，兼具壽禮儀式感與日製工藝細膩度，同樣帶有象牙白 Do 音定位標。","：琴格自带":"：琴格自帶","：琴身比 21 孔略长约 1.5 cm，且原价 HK$520 略超预算线，现场核实折扣价为 HK$416 左右再入手。":"：琴身比 21 孔略長約 1.5 cm，且原價 HK$520 略超預算線，現場核實折扣價為 HK$416 左右再入手。","：百年蜻蜓牌（始于 1917），外盒是极雅致的黑金线条配朱红蜻蜓印章，与喜爱古董、旧物的气质高度合拍。":"：百年蜻蜓牌（始於 1917），外盒是極雅緻的黑金線條配朱紅蜻蜓印章，與喜愛古董、舊物的氣質高度合拍。","：金属橄榄绿光泽加纤细金字，配 50% 天然木纤维复合琴格，握在手里温润沉静像一件老玉器。":"：金屬橄欖綠光澤加纖細金字，配 50% 天然木纖維複合琴格，握在手裡溫潤沉靜像一件老玉器。","：首推":"：首推","：香港长辈与口琴班 90% 用 21 孔复音起步，这支轻轻吹就响，音阶完整，拿到手就能吹出老歌。":"：香港長輩與口琴班 90% 用 21 孔複音起步，這支輕輕吹就響，音階完整，拿到手就能吹出老歌。","🏷️ 规格／货号":"🏷️ 規格／貨號","💰 价格":"💰 價格","📍 统一购买地点：通利琴行 · 湾仔港岛区旗舰店":"📍 統一購買地點：通利琴行 · 灣仔港島區旗艦店","📍 购买地点":"📍 購買地點","📦 实查库存":"📦 實查庫存","🔗 相关 Link":"🔗 相關 Link","🗣️ 明早 11:00 进湾仔通利 · 给店员看／照读便笺":"🗣️ 明早 11:00 進灣仔通利 · 給店員看／照讀便箋","Hohner Golden Melody Progressive 实物图":"Hohner Golden Melody Progressive 實物圖","Hohner Golden Melody Progressive（HK$360｜货号 H06-M54401X/C）":"Hohner Golden Melody Progressive（HK$360｜貨號 H06-M54401X/C）","Hohner The Beatles 实物图":"Hohner The Beatles 實物圖","Hohner The Beatles（HK$312｜货号 H06-M196001X）":"Hohner The Beatles（HK$312｜貨號 H06-M196001X）","Suzuki Humming 21 实物图":"Suzuki Humming 21 實物圖","Suzuki Humming 21（HK$320｜货号 S26-SU21/HM/C）":"Suzuki Humming 21（HK$320｜貨號 S26-SU21/HM/C）","Suzuki Humming 24 红金配色实物图":"Suzuki Humming 24 紅金配色實物圖","Suzuki Humming 24（HK$416｜货号 S26-SU24/HM/C）":"Suzuki Humming 24（HK$416｜貨號 S26-SU24/HM/C）","Suzuki Olive C-20 橄榄绿实物图":"Suzuki Olive C-20 橄欖綠實物圖","Suzuki Olive C-20（HK$288｜货号 S26-C20/C）":"Suzuki Olive C-20（HK$288｜貨號 S26-C20/C）","Suzuki SHINOBIX 实物图":"Suzuki SHINOBIX 實物圖","Suzuki SHINOBIX 静音口琴（HK$477｜货号 S26-SNB/20 · 不建议）":"Suzuki SHINOBIX 靜音口琴（HK$477｜貨號 S26-SNB/20 · 不建議）","Tombo Band 21 No.3121（HK$279｜货号 T02-3121）":"Tombo Band 21 No.3121（HK$279｜貨號 T02-3121）","Tombo Band 21 黑金复古硬盒实物图":"Tombo Band 21 黑金復古硬盒實物圖","Tombo Premium 21 No.3521（HK$486｜货号 T02-3521/C）":"Tombo Premium 21 No.3521（HK$486｜貨號 T02-3521/C）","Tombo Premium 21 实物图":"Tombo Premium 21 實物圖","一句话拍板结论":"一句話拍板結論","实物大图预览":"實物大圖預覽","放大预览图":"放大預覽圖","湾仔选琴实录印章":"灣仔選琴實錄印章","筛选口琴分类":"篩選口琴分類","购买地点与门店资讯":"購買地點與門店資訊","进店问店员粤语便笺":"進店問店員粵語便箋","湾仔选琴手札":"灣仔選琴手札","点顶端「繁體」可一键切为香港店员更习惯的繁体版":"已切為香港店員更習慣的繁體版","简繁切换":"簡繁切換"};
+      const ATTRS = ['aria-label', 'alt', 'data-title'];
+      let currentLang = 'sc';
+
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
       function showToast(msg) {
@@ -1243,6 +1898,90 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
       }
+
+      function isSkipped(node) {
+        let el = node.nodeType === 1 ? node : node.parentElement;
+        while (el) {
+          if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return true;
+          if (el.dataset && el.dataset.noI18n === '1') return true;
+          el = el.parentElement;
+        }
+        return false;
+      }
+
+      const textRecords = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = walker.nextNode())) {
+        if (isSkipped(n)) continue;
+        const raw = n.nodeValue;
+        const trimmed = raw.trim();
+        if (!trimmed || !TC_MAP[trimmed]) continue;
+        const lead = raw.slice(0, raw.indexOf(trimmed));
+        const trail = raw.slice(raw.indexOf(trimmed) + trimmed.length);
+        textRecords.push({ node: n, sc: trimmed, tc: TC_MAP[trimmed], lead, trail });
+      }
+
+      const attrRecords = [];
+      document.querySelectorAll('[aria-label], [alt], [data-title]').forEach((el) => {
+        if (isSkipped(el)) return;
+        ATTRS.forEach((attr) => {
+          const val = el.getAttribute(attr);
+          if (val && TC_MAP[val]) {
+            attrRecords.push({ el, attr, sc: val, tc: TC_MAP[val] });
+          }
+        });
+      });
+
+      const titleSc = document.title;
+      const titleTc = TC_MAP[titleSc] || titleSc;
+
+      function applyLang(lang, announce) {
+        currentLang = lang === 'tc' ? 'tc' : 'sc';
+        document.documentElement.setAttribute('lang', currentLang === 'tc' ? 'zh-HK' : 'zh-CN');
+        document.title = currentLang === 'tc' ? titleTc : titleSc;
+
+        textRecords.forEach((rec) => {
+          rec.node.nodeValue = rec.lead + (currentLang === 'tc' ? rec.tc : rec.sc) + rec.trail;
+        });
+        attrRecords.forEach((rec) => {
+          rec.el.setAttribute(rec.attr, currentLang === 'tc' ? rec.tc : rec.sc);
+        });
+
+        document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+          const active = btn.dataset.setLang === currentLang;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        if (announce) {
+          showToast(currentLang === 'tc' ? '已切換為整體繁體中文' : '已切换为整体简体中文');
+        }
+      }
+
+      const gate = document.getElementById('lang-gate');
+      function pickEntryLang(lang) {
+        applyLang(lang, false);
+        gate.classList.add('dismissed');
+        document.body.classList.remove('gate-open');
+      }
+      document.querySelectorAll('[data-pick-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => pickEntryLang(btn.dataset.pickLang));
+      });
+
+      document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.setLang;
+          if (target === currentLang && gate.classList.contains('dismissed')) return;
+          applyLang(target, true);
+          if (!gate.classList.contains('dismissed')) {
+            gate.classList.add('dismissed');
+            document.body.classList.remove('gate-open');
+          }
+        });
+      });
+
+      applyLang('sc', false);
 
       const filterBtns = document.querySelectorAll('.filter-btn');
       const rows = document.querySelectorAll('table.ledger tbody tr');
@@ -1261,9 +2000,11 @@
           const text = btn.dataset.copyTarget
             ? document.getElementById(btn.dataset.copyTarget).textContent
             : btn.dataset.copy;
+          const prefix = currentLang === 'tc' ? '已複製：' : '已复制：';
+          const fallback = currentLang === 'tc' ? '已複製到剪貼簿' : '已复制到剪贴板';
           try {
             await navigator.clipboard.writeText(text);
-            showToast('已複製：' + (text.length > 26 ? text.slice(0, 26) + '…' : text));
+            showToast(prefix + (text.length > 26 ? text.slice(0, 26) + '…' : text));
           } catch (_) {
             const ta = document.createElement('textarea');
             ta.value = text;
@@ -1271,7 +2012,7 @@
             ta.select();
             document.execCommand('copy');
             ta.remove();
-            showToast('已複製到剪貼簿');
+            showToast(fallback);
           }
         });
       });
@@ -1284,7 +2025,7 @@
       document.querySelectorAll('.photo-mount').forEach((el) => {
         el.addEventListener('click', () => {
           lbImg.src = el.dataset.zoom;
-          lbTitle.textContent = el.dataset.title || '';
+          lbTitle.textContent = el.getAttribute('data-title') || '';
           lb.classList.add('open');
         });
       });
